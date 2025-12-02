@@ -7,7 +7,6 @@
 
 import Foundation
 import ActivityKit
-import SharedModels
 import Observation
 
 @MainActor

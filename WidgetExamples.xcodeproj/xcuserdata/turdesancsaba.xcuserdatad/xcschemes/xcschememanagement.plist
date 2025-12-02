@@ -7,7 +7,7 @@
 		<key>SharedModels.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>orderHint</key>
-			<integer>1</integer>
+			<integer>0</integer>
 		</dict>
 		<key>UberActivityExtension.xcscheme_^#shared#^_</key>
 		<dict>
@@ -17,7 +17,20 @@
 		<key>WidgetExamples.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>orderHint</key>
-			<integer>2</integer>
+			<integer>1</integer>
+		</dict>
+	</dict>
+	<key>SuppressBuildableAutocreation</key>
+	<dict>
+		<key>98E004B42E890D6C00BD1D2B</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>98E004C62E890EC600BD1D2B</key>
+		<dict>
+			<key>primary</key>
+			<true/>
 		</dict>
 	</dict>
 </dict>

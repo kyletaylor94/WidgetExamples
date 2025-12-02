@@ -1,12 +1,12 @@
 //
-//  SharedModels.swift
-//  SharedModels
+//  SharedAttributes.swift
+//  WidgetExamples
 //
-//  Created by Turdesan Csaba on 2025. 09. 28..
+//  Created by Turdesan Csaba on 2025. 11. 22..
 //
 
-import Foundation
 import ActivityKit
+import SwiftUI
 
 //MARK: - Uber Ride Activity Attributes
 public struct RideActivityAttributes: ActivityAttributes {
@@ -53,4 +53,3 @@ public struct ScoreActivityAttributes: ActivityAttributes {
         self.activityId = activityId
     }
 }
-

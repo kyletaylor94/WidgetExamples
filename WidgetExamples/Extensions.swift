@@ -25,14 +25,6 @@ class SharedImageManager {
             try data.write(to: fileURL, options: .atomic)
             print("✅ Image saved successfully: \(fileName)")
             
-            if FileManager.default.fileExists(atPath: fileURL.path) {
-                print("✅ File exists after saving")
-                let fileSize = try? FileManager.default.attributesOfItem(atPath: fileURL.path)[.size] as? Int
-                print("📏 File size: \(fileSize ?? 0) bytes")
-            } else {
-                print("❌ File doesn't exist after saving")
-            }
-            
             return fileName
         } catch {
             print("❌ Failed to save image: \(error)")
@@ -41,7 +33,6 @@ class SharedImageManager {
     }
     
     static func loadImage(fileName: String) -> UIImage? {
-      
         guard let containerURL = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupId) else {
             print("❌ Cannot access App Group container for loading")
             return nil
@@ -49,15 +40,6 @@ class SharedImageManager {
         
         let fileURL = containerURL.appendingPathComponent(fileName)
         print("📂 Loading image from: \(fileURL.path)")
-        
-        
-        let fileExists = FileManager.default.fileExists(atPath: fileURL.path)
-        print("📋 File exists: \(fileExists)")
-        
-        if fileExists {
-            let fileSize = try? FileManager.default.attributesOfItem(atPath: fileURL.path)[.size] as? Int
-            print("📏 File size: \(fileSize ?? 0) bytes")
-        }
         
         if let image = UIImage(contentsOfFile: fileURL.path) {
             print("✅ Image loaded successfully: \(fileName)")

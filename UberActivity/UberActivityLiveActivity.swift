@@ -8,7 +8,6 @@
 import ActivityKit
 import WidgetKit
 import SwiftUI
-import SharedModels
 
 struct RideLiveActivity: Widget {
     var body: some WidgetConfiguration {
@@ -124,7 +123,7 @@ struct LockScreenLiveActivityView: View {
                     progressView()
                 }
                 
-                // Progress bar with moving square
+                // Progress bar with moving car
                 GeometryReader { geometry in
                     ZStack(alignment: .leading) {
                         // Background track

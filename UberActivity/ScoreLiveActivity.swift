@@ -8,7 +8,6 @@
 import Foundation
 import WidgetKit
 import SwiftUI
-import SharedModels
 
 struct ScoreActivity: Widget {
     var body: some WidgetConfiguration {
@@ -16,22 +15,18 @@ struct ScoreActivity: Widget {
             /// Lock Screen Live Activity View
             LockScreenLiveActivityScoreView(context: context)
         } dynamicIsland: { context in
-            dynamicIsland()
-        }
-    }
-    
-    private func dynamicIsland() -> DynamicIsland {
-        DynamicIsland {
-            DynamicIslandExpandedRegion(.leading) { EmptyView() }
-            DynamicIslandExpandedRegion(.center) { EmptyView() }
-            DynamicIslandExpandedRegion(.trailing) { EmptyView() }
-            DynamicIslandExpandedRegion(.bottom) { EmptyView() }
-        } compactLeading: {
-            EmptyView()
-        } compactTrailing: {
-            EmptyView()
-        } minimal: {
-            EmptyView()
+            DynamicIsland {
+                DynamicIslandExpandedRegion(.leading) { EmptyView() }
+                DynamicIslandExpandedRegion(.center) { EmptyView() }
+                DynamicIslandExpandedRegion(.trailing) { EmptyView() }
+                DynamicIslandExpandedRegion(.bottom) { EmptyView() }
+            } compactLeading: {
+                EmptyView()
+            } compactTrailing: {
+                EmptyView()
+            } minimal: {
+                EmptyView()
+            }
         }
     }
 }
@@ -139,67 +134,6 @@ struct LockScreenLiveActivityScoreView: View {
             awaySymbol: awaySymbol,
             isGamingOver: false
         )
-    
-    ScoreActivityAttributes
-        .ContentState(
-            homeTitle: homeTitle,
-            awayTitle: awayTitle,
-            homeTeamScore: 3,
-            awayTeamScore: 1,
-            homeSymbol: homeSymbol,
-            awaySymbol: awaySymbol,
-            isGamingOver: true
-        )
-}
-
-
-#Preview("Dynamic Island", as: .dynamicIsland(.expanded), using: ScoreActivityAttributes(activityId: "preview")) {
-    ScoreActivity()
-} contentStates: {
-    let homeTitle = "Athletic"
-    let awayTitle = "Legion"
-    let homeSymbol = "homeImage.png"
-    let awaySymbol = "awayImage.png"
-    
-    ScoreActivityAttributes
-        .ContentState(
-            homeTitle: homeTitle,
-            awayTitle: awayTitle,
-            homeTeamScore: 0,
-            awayTeamScore: 0,
-            homeSymbol: homeSymbol,
-            awaySymbol: awaySymbol,
-            isGamingOver: false
-        )
-}
-
-#Preview("Dynamic Island", as: .dynamicIsland(.compact), using: ScoreActivityAttributes(activityId: "preview")) {
-    ScoreActivity()
-} contentStates: {
-    let homeTitle = "Athletic"
-    let awayTitle = "Legion"
-    let homeSymbol = "homeImage.png"
-    let awaySymbol = "awayImage.png"
-    
-    ScoreActivityAttributes
-        .ContentState(
-            homeTitle: homeTitle,
-            awayTitle: awayTitle,
-            homeTeamScore: 1,
-            awayTeamScore: 1,
-            homeSymbol: homeSymbol,
-            awaySymbol: awaySymbol,
-            isGamingOver: false
-        )
-}
-
-#Preview("Dynamic Island", as: .dynamicIsland(.minimal), using: ScoreActivityAttributes(activityId: "preview")) {
-    ScoreActivity()
-} contentStates: {
-    let homeTitle = "Athletic"
-    let awayTitle = "Legion"
-    let homeSymbol = "homeImage.png"
-    let awaySymbol = "awayImage.png"
     
     ScoreActivityAttributes
         .ContentState(

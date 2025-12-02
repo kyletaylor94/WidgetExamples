@@ -7,7 +7,6 @@
 
 import SwiftUI
 import ActivityKit
-import SharedModels
 
 struct ContentView: View {
     @State private var uberLiveActivityManager = UberLiveActivityViewModel()
@@ -61,7 +60,7 @@ struct ContentView: View {
             })
             .onAppear {
                 uberLiveActivityManager.checkForExistingActivities()
-                uberLiveActivityManager.checkForExistingActivities()
+                scoreActiviyManager.checkForExistingActivities()
             }
         }
     }
@@ -99,12 +98,5 @@ struct ContentView: View {
                 .frame(maxWidth: .infinity)
                 .frame(height: 150)
         }
-    }
-}
-
-
-#Preview {
-    NavigationStack{
-        ContentView()
     }
 }

@@ -8,7 +8,6 @@
 import Foundation
 import Observation
 @preconcurrency import ActivityKit
-import SharedModels
 
 @MainActor
 @Observable
@@ -183,7 +182,7 @@ class LiveScoreActivityViewModel {
                     return
                 }
                 
-                //Apple update
+                //App update
                 let updatedState = self.updateContentState(homeScore: self.homeScore, awayScore: self.awayScore, isGamingOver: false)
                 await currentActivity.update(.init(state: updatedState, staleDate: nil))
             }
